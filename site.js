@@ -54,7 +54,7 @@ function render(){
 function selectMode(key) {
   mode=key;const a=mode==='archive';tag='全部';search.value='';limit=8;
   $('#archive h2').textContent=a?'商务活动与媒体曝光':'兜兜电台访谈集';
-  $('#archive .brief').textContent=a?'收录 2022 至 2024 年的社区记录。2023 年 4 月后举办的活动单独标出。':'从游戏、电竞到音乐和数字艺术，精选 19 篇团队撰写的访谈回顾。点击条目可在 Medium 阅读全文。';
+  $('#archive .brief').textContent=a?'收录 2022 至 2024 年的社区记录。2023 年 4 月后举办的活动单独标出。':'从游戏、电竞到音乐和数字艺术，19 篇访谈回顾与原版海报均可在本站阅读。';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===mode)));
   $('#filters').replaceChildren();
   if(!a){const wall=document.createElement('a');wall.href='radio/';wall.className='more';wall.textContent='浏览 19 张电台海报 →';$('#filters').append(wall)}
