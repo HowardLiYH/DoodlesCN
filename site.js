@@ -1,8 +1,8 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const openLink=(a,href)=>{a.href=href;a.target='_blank';a.rel='noopener noreferrer'};
-const url=k=>Number(k)?blog[Number(k)-1].u:u[k];
-document.querySelectorAll('[data-link]').forEach(a=>openLink(a,url(a.dataset.link)));
+const url=k=>Number(k)?'radio/'+String(Number(k)).padStart(2,'0')+'/':u[k];
+document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link;if(Number(k))a.href=url(k);else openLink(a,url(k))});
 $('#wave').innerHTML=[6,12,24,14,21,8,16,27,14,10,24,18,7,12,23,13,6].map(n=>'<i style="height:'+n+'px"></i>').join('');
 const featured=[0,2,6,8];let cover=0,which=0;
 const view=$('#viewer');
@@ -32,7 +32,7 @@ const categories=['全部','品牌合作','展览与媒体','机构合作','线�
 const displayPriority=[171,182,173,187,179,188,169,176,168,177,170,180,184,189,174,183,175,172,178,181,185,186,190,167,166];
 const ordered=displayPriority.map(id=>entries.find(x=>x.id===id));
 const search=$('#query');
-const ext=(key,text)=>'<a href="'+url(key)+'" target="_blank" rel="noopener noreferrer">'+text+'</a>';
+const ext=(key,text)=>'<a href="'+url(key)+'"'+(Number(key)?'':' target="_blank" rel="noopener noreferrer"')+'>'+text+'</a>';
 function card(it){
   const {y,t,group,s,img,link,note}=it;
   const pi=media.findIndex(m=>m[0]===img);
@@ -41,7 +41,7 @@ function card(it){
 }
 function radio(b){
   const n=blog.indexOf(b)+1;
-  return '<a class="listrow" href="'+b.u+'" target="_blank" rel="noopener noreferrer"><span class="date">第 '+n+' 期</span><span class="rowtitle">'+b.t+'</span><span class="category">'+b.s+'</span><span class="more">阅读原文</span></a>';
+  return '<a class="listrow" href="'+url(n)+'"><span class="date">第 '+n+' 期</span><span class="rowtitle">'+b.t+'</span><span class="category">'+b.s+'</span><span class="more">阅读全文</span></a>';
 }
 function render(){
   const a=mode==='archive',q=search.value.trim().toLowerCase();let data=(a?ordered:blog).filter(i=>{let hay=[i.t,i.s,i.original,i.y,i.group,i.note, a?'':('第'+(blog.indexOf(i)+1)+'期')].join(' ').toLowerCase();return (tag==='全部'||tag===i.group)&&hay.includes(q)});
@@ -54,9 +54,10 @@ function render(){
 function selectMode(key) {
   mode=key;const a=mode==='archive';tag='全部';search.value='';limit=8;
   $('#archive h2').textContent=a?'商务活动与媒体曝光':'兜兜电台访谈集';
-  $('#archive .brief').textContent=a?'收录 2022 至 2024 年的社区记录。2023 年 4 月后举办的活动单独标出。':'从游戏、电竞到音乐和数字艺术，精选 19 篇团队撰写的访谈回顾。点击条目可在 Medium 阅读原文。';
+  $('#archive .brief').textContent=a?'收录 2022 至 2024 年的社区记录。2023 年 4 月后举办的活动单独标出。':'从游戏、电竞到音乐和数字艺术，精选 19 篇团队撰写的访谈回顾。点击条目可在 Medium 阅读全文。';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===mode)));
   $('#filters').replaceChildren();
+  if(!a){const wall=document.createElement('a');wall.href='radio/';wall.className='more';wall.textContent='浏览 19 张电台海报 →';$('#filters').append(wall)}
   if(a)categories.forEach(t=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{tag=t;limit=8;render()};$('#filters').append(b)});
   render();
 }
