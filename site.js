@@ -54,7 +54,7 @@ function render(){
 function selectMode(key) {
   mode=key;const a=mode==='archive';tag='全部';search.value='';limit=8;
   $('#archive h2').textContent=a?'商务活动与媒体曝光':'兜兜电台访谈集';
-  $('#archive .brief').textContent=a?'收录 2022 至 2024 年的社区记录。2023 年 4 月后举办的活动单独标出。':'从游戏、电竞到音乐和数字艺术，19 篇访谈回顾与原版海报均可在本站阅读。';
+  $('#archive .brief').textContent=a?'收录 2022 至 2024 年的社区记录。2023 年 4 月后举办的活动单独标出。':'从游戏、电竞到音乐和数字艺术，精选 19 篇访谈回顾，附原版海报。栏目创办与运营统筹由李琙浩（Howard Li）负责。';
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===mode)));
   $('#filters').replaceChildren();
   if(!a){const wall=document.createElement('a');wall.href='radio/';wall.className='more';wall.textContent='浏览 19 张电台海报 →';$('#filters').append(wall)}
@@ -67,7 +67,7 @@ function route(hash){
   const key=hash.slice(1);
   if(key==='radio'||key==='archive')selectMode(key);
   const dest=key==='radio'?'archive':key;
-  if(['top','story','gallery','archive'].includes(dest))document.getElementById(dest).scrollIntoView();
+  if(['top','role','story','gallery','archive','figures'].includes(dest))document.getElementById(dest).scrollIntoView();
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.tab);selectMode(b.dataset.tab)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',a.hash);route(a.hash)}));
